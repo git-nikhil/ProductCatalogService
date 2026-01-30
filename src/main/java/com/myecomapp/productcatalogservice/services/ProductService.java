@@ -1,19 +1,33 @@
 package com.myecomapp.productcatalogservice.services;
 
+import com.myecomapp.productcatalogservice.clients.FakeStoreAPIClient;
 import com.myecomapp.productcatalogservice.dtos.FakeStoreProductDTO;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
 
 @Service
 public class ProductService {
 
-    private final RestTemplate restTemplate = new RestTemplate();
+    private final FakeStoreAPIClient fakeStoreAPIClient;
+
+    public ProductService(FakeStoreAPIClient fakeStoreAPIClient) {
+        this.fakeStoreAPIClient = fakeStoreAPIClient;
+    }
 
     public List<FakeStoreProductDTO> getAllProducts(){
-        FakeStoreProductDTO[] products = restTemplate.getForObject("https://fakestoreapi.com/products", FakeStoreProductDTO[].class);
-        return List.of(products);
+        return fakeStoreAPIClient.getAllProducts();
+    }
+
+    public FakeStoreProductDTO getProductById(Long productId){
+        return fakeStoreAPIClient.getProductById(productId);
+    }
+
+    public FakeStoreProductDTO createProduct(FakeStoreProductDTO product){
+        return fakeStoreAPIClient.createProduct(product);
     }
     
+    public FakeStoreProductDTO updateProduct(Long productId, FakeStoreProductDTO product){
+        return fakeStoreAPIClient.updateProduct(productId, product);
+    }
 }
