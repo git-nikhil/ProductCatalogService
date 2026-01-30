@@ -34,4 +34,9 @@ public class ProductController {
     public FakeStoreProductDTO updateProduct(@PathVariable Long productId,@RequestBody FakeStoreProductDTO product){
         return productService.updateProduct(productId, product);
     }
+
+    @DeleteMapping("products/{productId}")
+    public FakeStoreProductDTO deleteProduct(@PathVariable Long productId){
+        return productService.deleteProduct(productId);
+    }
 }

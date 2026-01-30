@@ -46,4 +46,8 @@ public class FakeStoreAPIClient {
         assert responseEntity.getBody() != null;
         return responseEntity.getBody();
     }
+    public FakeStoreProductDTO deleteProduct(Long productId){
+        restTemplate.delete("https://fakestoreapi.com/products/{productId}",productId);
+        return getProductById(productId);
+    }
 }
